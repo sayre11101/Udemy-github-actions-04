@@ -1,0 +1,16 @@
+name: Issue Event Details
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+jobs:
+  output-issue-details:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print issue payload
+        run: echo '${{ toJson(github.event.issue) }}'
+
+      - name: Print github context
+        run: echo '${{ toJson(github) }}'
